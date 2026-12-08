@@ -123,6 +123,11 @@ main { display: block; }
 
 /* ---------- the request form (not connected) ---------- */
 .quick { background: var(--panel); border: 1px solid var(--line-2); border-radius: 20px; padding: clamp(18px, 3vw, 26px); display: grid; gap: 16px; max-width: 620px; }
+.quick > a[data-cta="online-booking"] {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .quick-title { font: 700 22px/1.15 var(--f-d); }
 .quick-notice { font-size: 14px; color: var(--mute); padding: 10px 12px; border-radius: 10px; background: oklch(0.8 0.13 75 / 0.1); border: 1px solid oklch(0.8 0.13 75 / 0.35); }
 .quick-notice strong { color: oklch(0.86 0.13 80); }
