@@ -6,7 +6,7 @@ const schema = [
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: 'Contact Boomy Marketing Agency',
-    description: 'Book a free 30-minute strategy call or send us a message. We respond within 1 business day.',
+    description: 'Book a free 30-minute strategy call with our team. We respond within 1 business day.',
     url: 'https://boomymarketing.com/contact/',
   },
   {
@@ -46,30 +46,8 @@ const pageStyle = `
   .info-value a { color: var(--accent-orange); text-decoration: none; }
   .info-value a:hover { text-decoration: underline; }
   .cta-call-card { background: linear-gradient(135deg, rgba(255,107,53,.1), rgba(255,210,63,.06)); border: 1px solid rgba(255,107,53,.3); border-radius: var(--r-lg); padding: 28px 24px; margin-top: 20px; }
-  .cta-call-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .cta-call-card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
   .cta-call-card p { font-size: .88rem; color: var(--text-sec); line-height: 1.65; margin-bottom: 20px; }
-  /* FORM */
-  .contact-form-wrap { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--r-xl, 20px); padding: 40px 36px; }
-  .form-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
-  .form-sub { font-size: .88rem; color: var(--text-sec); margin-bottom: 28px; line-height: 1.5; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-  .form-label { font-size: .83rem; font-weight: 600; color: var(--text-sec); }
-  .req { color: var(--accent-orange); }
-  .form-input { background: var(--bg-deep); border: 1px solid var(--card-border); border-radius: var(--r-sm, 8px); padding: 12px 14px; color: var(--text-primary); font-size: .92rem; width: 100%; transition: border-color .2s, box-shadow .2s; outline: none; }
-  .form-input:focus { border-color: var(--accent-orange); box-shadow: 0 0 0 3px rgba(255,107,53,.15); }
-  .form-input::placeholder { color: var(--text-muted); }
-  select.form-input { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a0a0b0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
-  select.form-input option { background: var(--bg-deep, #1a0a4a); color: var(--text-primary, #fff); }
-  .form-textarea { min-height: 130px; resize: vertical; font-family: inherit; }
-  .form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .form-consent { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; font-size: .82rem; color: var(--text-muted); line-height: 1.5; }
-  .form-consent input { margin-top: 3px; flex-shrink: 0; accent-color: var(--accent-orange); }
-  .form-submit { width: 100%; background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow)); color: var(--bg-darkest); border: none; border-radius: var(--r-md); padding: 16px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: opacity .2s, transform .2s; }
-  .form-submit:hover { opacity: .9; transform: translateY(-2px); }
-  .success-msg { display: none; text-align: center; padding: 40px 20px; }
-  .success-msg.visible { display: block; }
-  .success-icon { font-size: 3rem; margin-bottom: 16px; }
   /* MAP */
   .map-section { background: var(--bg-darkest); padding: 80px 5%; }
   .map-inner { max-width: 1200px; margin: 0 auto; }
@@ -78,15 +56,15 @@ const pageStyle = `
   /* RESPONSIVE */
   @media (max-width: 900px) {
     .contact-inner { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .contact-form-wrap { padding: 28px 20px; }
+
+
   }
 `;
 ---
 
 <BaseLayout
   title="Contact Boomy Marketing Agency | Book a Free Strategy Call"
-  description="Book a free 30-minute strategy call or send us a message. We'll audit your marketing, find your biggest growth opportunities, and show you exactly what Boomy can do — at no cost."
+  description="Book a free 30-minute strategy call with our team. We'll audit your marketing, find your biggest growth opportunities, and show you exactly what Boomy can do — at no cost."
   canonical="https://boomymarketing.com/contact/"
   schema={schema}
   {pageStyle}
@@ -140,118 +118,11 @@ const pageStyle = `
             </div>
           </div>
 
-          <div class="cta-call-card">
-            <h3>📅 Book a Strategy Call</h3>
-            <p>30 minutes. No fluff. We'll show you your top 3 growth opportunities and give you a custom action plan — completely free.</p>
-            <a
-              href="https://calendly.com/boomymarketing"
-              class="btn btn-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="width:100%;border-radius:var(--r-md);"
-            >Book on Calendly →</a>
-          </div>
         </div>
-
-        <div class="contact-form-wrap reveal-right">
-          <div class="form-title">Send Us a Message</div>
-          <div class="form-sub">Tell us about your business and goals. We'll be in touch within 1 business day.</div>
-
-          <form id="contactForm" action="/api/contact" novalidate>
-            <div class="form-trap" aria-hidden="true">
-              <label for="contact-company">Company website</label>
-              <input type="text" id="contact-company" name="contact_company" tabindex="-1" autocomplete="off" />
-            </div>
-            <input type="hidden" name="form_type" value="contact" />
-            <input type="hidden" name="form_started_at" />
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="fname">First Name <span class="req">*</span></label>
-                <input class="form-input" type="text" id="fname" name="fname" placeholder="Marcus" required autocomplete="given-name" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="lname">Last Name <span class="req">*</span></label>
-                <input class="form-input" type="text" id="lname" name="lname" placeholder="Taylor" required autocomplete="family-name" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="email">Email <span class="req">*</span></label>
-                <input class="form-input" type="email" id="email" name="email" placeholder="marcus@company.com" required autocomplete="email" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="phone">Phone</label>
-                <input class="form-input" type="tel" id="phone" name="phone" placeholder="(647) 370-1888" autocomplete="tel" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="service">Service Interested In <span class="req">*</span></label>
-              <select class="form-select form-input" id="service" name="service" required>
-                <option value="" disabled selected>Select a service...</option>
-                <option value="seo">SEO &amp; AI SEO</option>
-                <option value="ecommerce-seo">E-commerce SEO (Shopify / WooCommerce)</option>
-                <option value="geo">GEO — Generative Engine Optimization</option>
-                <option value="google-ads">Google Ads Management</option>
-                <option value="meta-ads">Meta Ads (Facebook + Instagram)</option>
-                <option value="ai-automations">AI Automations</option>
-                <option value="ai-development">AI Development</option>
-                <option value="web-design">Web Design &amp; Development</option>
-                <option value="saas">SaaS Product Development</option>
-                <option value="voice-ai">Voice AI Agents</option>
-                <option value="email-marketing">Email Marketing</option>
-                <option value="ai-outbound">AI Outbound / AI SDR</option>
-                <option value="social-media">Social Media Marketing</option>
-                <option value="content-marketing">Content Marketing</option>
-                <option value="ppc">PPC &amp; Paid Search</option>
-                <option value="multiple">Multiple Services / Not Sure</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="budget">Monthly Budget (CAD) <span class="req">*</span></label>
-              <select class="form-select form-input" id="budget" name="budget" required>
-                <option value="" disabled selected>Select budget range...</option>
-                <option value="under-1500">Under $1,500/mo</option>
-                <option value="1500-3500">$1,500 – $3,500/mo</option>
-                <option value="3500-7500">$3,500 – $7,500/mo</option>
-                <option value="7500-15000">$7,500 – $15,000/mo</option>
-                <option value="15000plus">$15,000+/mo</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="message">Tell Us About Your Goals <span class="req">*</span></label>
-              <textarea
-                class="form-input form-textarea"
-                id="message"
-                name="message"
-                placeholder="What are you trying to achieve? What is your biggest marketing challenge right now?"
-                required
-              ></textarea>
-            </div>
-
-            <div class="form-consent">
-              <input type="checkbox" id="consent" name="consent" required />
-              <label for="consent">
-                I agree to receive marketing communications from Boomy Marketing. I understand I can unsubscribe at any time. View our
-                <a href="/privacy-policy" style="color:var(--accent-orange)">Privacy Policy</a>.
-              </label>
-            </div>
-
-            <button type="submit" class="form-submit">Send My Message — It's Free</button>
-          </form>
-
-          <div id="formError" role="alert" style="display:none;margin-top:16px;padding:14px 18px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:var(--r-sm);font-size:.88rem;color:#fca5a5;">
-            Something went wrong. Please email us directly at <a href="mailto:care@boomymarketing.com" style="color:var(--accent-orange)">care@boomymarketing.com</a> or call <a href="tel:+16473701888" style="color:var(--accent-orange)">(647) 370-1888</a>.
-          </div>
-
-          <div class="success-msg" id="successMsg" role="status" aria-live="polite">
-            <div class="success-icon">✅</div>
-            <h3 style="margin-bottom:8px">Message Sent!</h3>
-            <p style="color:var(--text-sec)">We'll be in touch within 1 business day. Check your inbox for a confirmation.</p>
-          </div>
+        <div class="cta-call-card reveal-right">
+          <h2>Book a strategy call</h2>
+          <p>Choose an available appointment with Boomy Digital Marketing.</p>
+          <a href="/booking/" class="btn btn-primary">Book a strategy call</a>
         </div>
       </div>
     </section>
@@ -273,58 +144,3 @@ const pageStyle = `
       </div>
     </section>
 </BaseLayout>
-
-<script>
-  const form = document.getElementById('contactForm') as HTMLFormElement | null;
-  const successMsg = document.getElementById('successMsg');
-  const startedAtInput = form?.querySelector<HTMLInputElement>('input[name="form_started_at"]');
-  if (startedAtInput) startedAtInput.value = String(Date.now());
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    const raw = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    // Combine first + last name into what the API expects
-    const payload = {
-      name: `${raw.fname ?? ''} ${raw.lname ?? ''}`.trim(),
-      email: raw.email,
-      phone: raw.phone || undefined,
-      service: raw.service || undefined,
-      budget: raw.budget || undefined,
-      message: raw.message || undefined,
-      consent: raw.consent || undefined,
-      contact_company: raw.contact_company || undefined,
-      form_type: raw.form_type,
-      form_started_at: raw.form_started_at,
-      recaptcha_token: raw['g-recaptcha-response'],
-    };
-
-    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-    const origText = btn?.textContent ?? '';
-    if (btn) { btn.textContent = 'Sending…'; btn.disabled = true; }
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        form.style.display = 'none';
-        if (successMsg) successMsg.classList.add('visible');
-      } else {
-        if (btn) { btn.textContent = origText; btn.disabled = false; }
-        const errEl = document.getElementById('formError');
-        if (errEl) errEl.style.display = 'block';
-      }
-    } catch {
-      if (btn) { btn.textContent = origText; btn.disabled = false; }
-      const errEl = document.getElementById('formError');
-      if (errEl) errEl.style.display = 'block';
-    }
-  });
-</script>

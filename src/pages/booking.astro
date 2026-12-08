@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const bookingUrl = 'https://hub.fixlify.app/book/boomy-digital-marketing';
+---
+<BaseLayout
+  title="Book a Consultation | Boomy Digital Marketing"
+  description="Choose a service and appointment with Boomy Digital Marketing."
+  canonical="https://boomymarketing.com/booking"
+>
+  <section class="booking-section" aria-labelledby="booking-heading">
+    <h1 id="booking-heading">Book a consultation</h1>
+    <p><a href={bookingUrl}>Open Boomy’s online booking in a separate page</a></p>
+    <iframe src={bookingUrl + '?embed=true'} title="Boomy Digital Marketing online booking" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
+</BaseLayout>

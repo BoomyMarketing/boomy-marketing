@@ -1415,4 +1415,20 @@
     margin-top: 1px;
   }
 
+  .booking-section {
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding: calc(var(--space-3xl) * 2) var(--space-md) var(--space-2xl);
+  }
+
+  .booking-section p { margin-block: var(--space-md); }
+  .booking-section a { color: var(--accent-orange); }
+  .booking-section iframe {
+    display: block;
+    inline-size: 100%;
+    block-size: 85vh;
+    min-block-size: 36rem;
+    border: 0;
+  }
+
 }

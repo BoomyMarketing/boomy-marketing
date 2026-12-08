@@ -30,7 +30,7 @@
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     button:disabled { cursor: default; }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
     .conversation:focus-visible, .lead-view:focus-visible {
       outline: 2px solid var(--yellow);
       outline-offset: 3px;
@@ -217,7 +217,7 @@
     .send:disabled { background: var(--raised); color: var(--muted); opacity: .8; }
     .footer-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 0 3px; }
     .notice { max-width: 24ch; color: var(--muted); font-size: 11px; line-height: 1.36; }
-    .lead-action { flex-shrink: 0; }
+    .lead-action { display: inline-flex; align-items: center; flex-shrink: 0; }
     .voice { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .voice-text { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
     .caption { margin-top: 5px; font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -312,56 +312,21 @@
           </div>
         </section>
         <footer class="footer">
-          <form class="compose">
+          <div class="compose" role="group" aria-label="Chat message">
             <button type="button" class="icon mic" aria-label="Microphone" aria-pressed="false" aria-describedby="boomy-notice">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3m-3 0h6"/></svg>
             </button>
             <textarea rows="1" class="composer" maxlength="1200" aria-label="Message" placeholder="Write a message…" required></textarea>
-            <button type="submit" class="icon send" aria-label="Send message" disabled>
+            <button type="button" class="icon send" aria-label="Send message" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
             </button>
-          </form>
+          </div>
           <div class="footer-meta">
             <p class="notice" id="boomy-notice">This conversation is recorded for quality.</p>
-            <button type="button" class="link lead-action">Request a callback</button>
+            <a class="link lead-action" href="/booking/">Book a consultation</a>
           </div>
         </footer>
       </div>
-      <section class="lead-view" aria-labelledby="boomy-lead-title" hidden>
-        <div class="lead-head">
-          <button type="button" class="icon back" aria-label="Back to chat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
-          </button>
-          <h3 id="boomy-lead-title" tabindex="-1">Request a callback</h3>
-        </div>
-        <form class="lead-form">
-          <p class="lead-copy">Choose when our team can call to discuss your business.</p>
-          <p class="lead-copy voice-disclosure" hidden>Your voice transcript will be included with this request.</p>
-          <fieldset class="lead-fields">
-            <label class="field">Name<input name="name" maxlength="80" autocomplete="name" required></label>
-            <label class="field">Phone number<input type="tel" name="phone" maxlength="40" autocomplete="tel" required></label>
-            <label class="field">Email address<input type="email" name="email" maxlength="160" autocomplete="email" required></label>
-            <label class="field">Business<input name="businessType" maxlength="120" autocomplete="organization" required></label>
-            <label class="field">Service you're interested in<input name="serviceInterest" maxlength="160" placeholder="e.g. SEO or Google Ads" required></label>
-            <label class="field">What would you like to achieve?<textarea name="goal" maxlength="800" rows="2" required></textarea></label>
-            <label class="field">Callback window (Toronto time)<select name="windowId" required><option value="">Choose a time</option></select></label>
-            <button type="button" class="link refresh-windows" hidden>Refresh callback times</button>
-            <details><summary>Location, budget or timing (optional)</summary>
-              <label class="field">Service area<input name="location" maxlength="100"></label>
-              <label class="field">Budget<input name="budget" maxlength="80"></label>
-              <label class="field">Timeline<input name="timeline" maxlength="100"></label>
-            </details>
-            <label class="consent"><input type="checkbox" name="consent" required>I agree to share these details with Boomy and receive a call about this request.</label>
-            <button class="primary" type="submit">Confirm callback request</button>
-          </fieldset>
-          <p class="feedback lead-feedback" role="status"></p>
-        </form>
-        <div class="receipt" hidden>
-          <p>Your callback request has reached the Boomy team.</p>
-          <p class="confirmed-window"></p>
-          <p class="reference"></p>
-        </div>
-      </section>
       <p class="sr-only announcement" role="status" aria-atomic="true"></p>
       <audio class="remote-audio" autoplay playsinline hidden></audio>
     </dialog>
@@ -433,7 +398,7 @@
     const isAtBottom = () => feed.scrollHeight - feed.scrollTop - feed.clientHeight < 64;
     setupChat(find, post, announce, scroll, isAtBottom);
     const voice = setupVoice(find, root, postJson, announce, scroll, isAtBottom);
-    setupLead(find, postJson, voice, announce, endpoint);
+    find(".lead-action").addEventListener("click", () => voice.stop());
 
     function syncViewport() {
       if (!viewport) return;
@@ -477,7 +442,7 @@
     });
     panel.addEventListener("keydown", (event) => {
       if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
-      const controls = Array.from(panel.querySelectorAll("button, input, select, textarea, summary, [tabindex]"))
+      const controls = Array.from(panel.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex]"))
         .filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.getClientRects().length);
       const first = controls[0];
       const last = controls.at(-1);
@@ -494,7 +459,6 @@
   }
 
   function setupChat(find, post, announce, scroll, isAtBottom) {
-    const form = find(".compose");
     const composer = find(".composer");
     const send = find(".send");
     const messages = find(".messages");
@@ -581,10 +545,7 @@
         submit(composer.value);
       }
     });
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      submit(composer.value);
-    });
+    send.addEventListener("click", () => submit(composer.value));
     prompts.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-prompt]");
       if (button) submit(button.dataset.prompt);
@@ -642,139 +603,6 @@
     }
     if (!complete || !reply.trim()) throw new Error("Incomplete chat stream");
     return reply;
-  }
-
-  function setupLead(find, postJson, voice, announce, endpoint) {
-    const chatView = find(".chat-view");
-    const leadView = find(".lead-view");
-    const leadAction = find(".lead-action");
-    const title = find("#boomy-lead-title");
-    const form = find(".lead-form");
-    const fields = find(".lead-fields");
-    const feedback = find(".lead-feedback");
-    const disclosure = find(".voice-disclosure");
-    const windowField = form.elements.namedItem("windowId");
-    const refresh = find(".refresh-windows");
-    let windowRequest;
-    let summaryToken;
-    async function loadWindows() {
-      if (windowRequest || received) return;
-      const previous = windowField.value;
-      windowRequest = true;
-      try {
-        const res = await fetch(endpoint + "/lead", { cache:"no-store", credentials:"same-origin", signal:AbortSignal.timeout(8000) });
-        if (!res.ok) throw new Error("Window lookup failed");
-        const { windows, summaryToken: snapshot } = await res.json();
-        if (!Array.isArray(windows) || windows.length !== 3 ||
-            windows.some(w => typeof w.id !== "string" || typeof w.label !== "string") ||
-            typeof snapshot !== "string") throw new Error("Invalid windows");
-        summaryToken = snapshot;
-        windowField.replaceChildren(new Option("Choose a time",""), ...windows.map(w => new Option(w.label,w.id)));
-        windowField.value = windows.some(w => w.id === previous) ? previous : "";
-        windowField.setCustomValidity("");
-        refresh.hidden = true;
-      } catch {
-        feedback.textContent = "We couldn't load the callback times. Refresh them to continue.";
-        refresh.hidden = false;
-      } finally { windowRequest = false; }
-    }
-    refresh.addEventListener("click", loadWindows);
-    let attempt;
-    let pending = false;
-    let received = false;
-
-    leadAction.addEventListener("click", () => {
-      voice.stop();
-      disclosure.hidden = !voice.summary();
-      chatView.hidden = true;
-      leadView.hidden = false;
-      title.focus({ preventScroll: true });
-      loadWindows();
-    });
-    find(".back").addEventListener("click", () => {
-      leadView.hidden = true;
-      chatView.hidden = false;
-      leadAction.focus({ preventScroll: true });
-    });
-
-    form.addEventListener("input", (event) => {
-      event.target.setCustomValidity?.("");
-      if (!pending) feedback.textContent = "";
-    });
-    form.addEventListener("invalid", (event) => {
-      const field = event.target;
-      if (!field.validity.valueMissing) return;
-      field.setCustomValidity(field.type === "checkbox" ? "Please agree to share your details and receive a callback." : "Please complete this field.");
-    }, true);
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (pending || received) return;
-
-      const details = {};
-      for (const name of ["name", "phone", "email", "businessType", "serviceInterest", "goal", "windowId"]) {
-        const input = form.elements.namedItem(name);
-        const value = input.value.trim();
-        if (!value) {
-          input.setCustomValidity("Please complete this field.");
-          input.reportValidity();
-          return;
-        }
-        details[name] = value;
-      }
-      const digits = details.phone.replace(/\D/g,"");
-      const validPhone = /^\+?[\d(). -]+$/.test(details.phone) &&
-        (details.phone.startsWith("+") ? /^[1-9]\d{7,14}$/.test(digits) : /^(?:1\d{10}|\d{10})$/.test(digits));
-      if (!validPhone || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(details.email)) {
-        const input = form.elements.namedItem(validPhone ? "email" : "phone");
-        input.setCustomValidity(validPhone ? "Enter a valid email address." : "Enter a ten-digit North American number or include your country code with +.");
-        input.reportValidity();
-        return;
-      }
-      for (const name of ["location","budget","timeline"]) {
-        const value = form.elements.namedItem(name).value.trim();
-        if (value) details[name] = value;
-      }
-      if (!form.elements.namedItem("consent").checked) return;
-
-      const key = JSON.stringify(details);
-      if (attempt?.key !== key) {
-        const payload = { requestId: crypto.randomUUID(), ...details, summaryToken, consent: true };
-        const summary = voice.summary();
-        if (summary) payload.voiceSummary = summary;
-        attempt = { key, payload };
-      }
-
-      pending = true;
-      fields.disabled = true;
-      feedback.textContent = "Sending your callback request…";
-      try {
-        const receipt = await postJson("/lead", attempt.payload);
-        if (receipt?.status !== "received" || typeof receipt.reference !== "string" || !receipt.reference.trim() ||
-            typeof receipt.window !== "string" || !receipt.window.trim()) {
-          throw new Error("Missing lead receipt");
-        }
-        received = true;
-        form.reset();
-        form.hidden = true;
-        title.textContent = "Callback request received";
-        find(".reference").textContent = "Reference: " + receipt.reference;
-        find(".confirmed-window").textContent = "Your requested call window is " + receipt.window + ".";
-        find(".receipt").hidden = false;
-        leadAction.textContent = "Callback status";
-        attempt = undefined;
-        if (!leadView.hidden) {
-          leadView.scrollTop = 0;
-          title.focus({ preventScroll: true });
-        }
-        announce("Callback request received for " + receipt.window + ".");
-      } catch (error) {
-        refresh.hidden = false;
-        feedback.textContent = visitorMessage(error, "We couldn’t confirm the request. Your details are still in the form. You can try again.");
-      } finally {
-        pending = false;
-        fields.disabled = false;
-      }
-    });
   }
 
   function setupVoice(find, root, postJson, announce, scroll, isAtBottom) {
@@ -976,11 +804,7 @@
       if (current) playAudio(current);
     });
 
-    return {
-      stop,
-      summary: () => Object.keys(captions).filter((kind) => captions[kind].trim())
-        .map((kind) => labels[kind] + ": " + captions[kind].trim()).join("\n"),
-    };
+    return { stop };
   }
 
   function waitForIce(peer, signal) {

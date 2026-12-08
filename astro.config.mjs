@@ -20,23 +20,24 @@ const MIME = {
   '.json': 'application/json',
 };
 
-const PROTECTED_FORM = /<form\b[^>]*\s(?:action\s*=\s*["']\/api\/contact["']|id\s*=\s*["'](?:ctaForm|contactForm)["'])/i;
-const RETIRED_FORM_ACTION = /(<form\b[^>]*\saction\s*=\s*)(["'])(?:\/contact|\/api\/submit\.php)\2/gi;
+// This integration serves Boomy's own legacy marketing pages. Client design galleries
+// live under public/ and have separate booking destinations.
+const BOOMY_LEGACY_FORM = /<form\b(?=[^>]*\s(?:id\s*=\s*["']bookingForm["']|action\s*=\s*["']\/(?:contact|api\/contact|api\/submit\.php)["']))[^>]*>[\s\S]*?<\/form\s*>/gi;
 const OLD_PAGE_SCRIPTS = /<script\b[^>]*\bsrc=["']\/assets\/js\/(?:starfield|contact-protection)\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi;
 const OLD_MAIN_SCRIPT = /(\bsrc=["']\/assets\/js\/main\.js)(?:\?[^"']*)?(?=["'])/gi;
 
 function addLegacyPageAssets(html) {
-  const updated = html.replace(RETIRED_FORM_ACTION, '$1"/api/contact" data-legacy-contact');
-  const page = updated === html ? html : updated
-    .replace(/https:\/\/api\.web3forms\.com\/submit/g, '/api/contact')
-    .replace(/<input\b[^>]*\sname=["']access_key["'][^>]*>/gi, '');
+  const page = html
+    .replace(BOOMY_LEGACY_FORM, '<a class="btn btn-primary" href="/booking/">Book a consultation</a>')
+    .replace(/href=(["'])#bookingForm\1/gi, 'href="/booking/"')
+    .replace(/Prefer to message\? Fill the form below[^<]*\./gi, 'Choose an available time online.')
+    .replace(/or fill in the form below and we'll be in touch within 1 business day\./gi, 'or book a consultation online.');
   const styles = '<link rel="stylesheet" href="/assets/css/site-experience.css?v=2">';
   const stars = '<script defer src="/assets/js/starfield.js?v=20261122-2"></script>';
-  const protection = '<script defer src="/assets/js/contact-protection.js?v=20261122"></script>';
   return page
     .replace(OLD_PAGE_SCRIPTS, '')
     .replace(OLD_MAIN_SCRIPT, '$1?v=20261122')
-    .replace(/<head\b[^>]*>/i, (head) => [head, styles, stars, PROTECTED_FORM.test(page) && protection].filter(Boolean).join('\n'));
+    .replace(/<head\b[^>]*>/i, (head) => [head, styles, stars].join('\n'));
 }
 
 async function copyDir(src, dest, legacyPages = false) {

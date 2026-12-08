@@ -1,17 +1,4 @@
 ---
-/**
- * CTASection.astro — email capture CTA section
- * Used on homepage and most service/local pages.
- *
- * Usage:
- *   <CTASection />
- *   <CTASection
- *     label="📡 Ready for Liftoff?"
- *     heading="Ready to"
- *     headingHighlight="Launch?"
- *     body="Share your email below and we will send over a complimentary strategy session."
- *   />
- */
 interface Props {
   label?: string;
   heading?: string;
@@ -24,7 +11,7 @@ const {
   label = '📡 Ready for Liftoff?',
   heading = 'Ready to',
   headingHighlight = 'Launch?',
-  body = 'Share your email below and we will send over a complimentary 15-minute strategy session. No sales pitch, no obligation—just a candid look at your single biggest growth opportunity right now.',
+  body = 'Book a complimentary strategy session with our team. No sales pitch, no obligation—just a candid look at your single biggest growth opportunity right now.',
   id = 'contact',
 } = Astro.props;
 
@@ -43,36 +30,7 @@ const trustItems = [
     </h2>
     <p class="reveal">{body}</p>
 
-    <form
-      class="cta-form reveal"
-      id="ctaForm"
-      action="/api/contact"
-      novalidate
-      aria-label="Request a free strategy session"
-    >
-      <input type="hidden" name="form_type" value="cta" />
-      <input type="text" name="contact_company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;" />
-      <input
-        type="email"
-        id="emailInput"
-        name="email"
-        class="cta-input"
-        placeholder="your@email.com"
-        aria-label="Your email address"
-        autocomplete="email"
-        required
-      />
-      <button type="submit" class="btn btn-cta magnetic-btn" aria-label="Claim free strategy session">
-        Claim Free Session
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <path d="M3.75 9h10.5M10.5 5.25L14.25 9l-3.75 3.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </form>
-
-    <p class="cta-note reveal" id="formMessage">
-      No spam, ever. Unsubscribe any time. We respond within 1 business day.
-    </p>
+    <a class="btn btn-cta magnetic-btn reveal" href="/booking/">Book a strategy session</a>
 
     <div class="cta-trust reveal">
       {trustItems.map(({ icon, text }) => (
@@ -84,50 +42,3 @@ const trustItems = [
     </div>
   </div>
 </section>
-
-<script>
-  const ctaForm = document.getElementById('ctaForm') as HTMLFormElement | null;
-  if (ctaForm) {
-    ctaForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const inp = document.getElementById('emailInput') as HTMLInputElement;
-      const msg = document.getElementById('formMessage') as HTMLElement;
-      const val = inp?.value.trim() ?? '';
-
-      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-        if (inp) { inp.style.borderColor = '#ff4d4d'; inp.setAttribute('aria-invalid', 'true'); inp.focus(); }
-        return;
-      }
-      if (inp) { inp.style.borderColor = ''; inp.setAttribute('aria-invalid', 'false'); }
-
-      const btn = ctaForm.querySelector('button[type="submit"]') as HTMLButtonElement;
-      if (btn) { btn.textContent = 'Sending…'; btn.disabled = true; }
-
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          form_type: 'cta',
-          email: val,
-          name: val.split('@')[0],
-          contact_company: String(new FormData(ctaForm).get('contact_company') ?? ''),
-          recaptcha_token: String(new FormData(ctaForm).get('g-recaptcha-response') ?? ''),
-        }),
-      })
-        .then((res) => {
-          if (res.ok) {
-            if (inp) inp.value = '';
-            if (btn) { btn.textContent = "✓ You're on the launchpad!"; btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)'; btn.style.color = '#fff'; }
-            if (msg) { msg.textContent = "We'll be in touch within 1 business day. Check your inbox!"; msg.style.color = '#86efac'; }
-          } else {
-            if (btn) { btn.textContent = 'Claim Free Session'; btn.disabled = false; }
-            if (msg) { msg.textContent = 'Something went wrong. Please email us directly at care@boomymarketing.com'; msg.style.color = '#ff6b6b'; }
-          }
-        })
-        .catch(() => {
-          if (btn) { btn.textContent = 'Claim Free Session'; btn.disabled = false; }
-          if (msg) { msg.textContent = 'Connection failed. Please email us directly at care@boomymarketing.com'; msg.style.color = '#ff6b6b'; }
-        });
-    });
-  }
-</script>
