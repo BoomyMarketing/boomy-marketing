@@ -102,72 +102,7 @@
               </ul>
             </div>
           </div>
-          <form class="request-form dark-panel" id="request-form" aria-label="Rental door check request form" aria-describedby="request-notice">
-            <p class="request-notice" id="request-notice"><strong>This form isn’t connected yet.</strong> Requests can’t be sent or saved from this page until the local team’s inbox is set up.</p>
-            <div class="request-fields">
-              <div class="field">
-                <label for="rq-name">Name</label>
-                <input id="rq-name" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="rq-contact">Email or phone</label>
-                <input id="rq-contact" name="contact" type="text" autocomplete="off" required aria-describedby="rq-contact-hint">
-                <p class="field-hint" id="rq-contact-hint">One way to reach you is enough.</p>
-              </div>
-              <div class="field">
-                <label for="rq-area">City or postal code</label>
-                <input id="rq-area" name="area" type="text" autocomplete="off" required aria-describedby="rq-area-hint">
-                <p class="field-hint" id="rq-area-hint">Toronto and the GTA, for example Liberty Village or M6K.</p>
-              </div>
-              <div class="field">
-                <label for="rq-which">Which door?</label>
-                <select id="rq-which" name="which-door" required>
-                  <option value="">Choose one</option>
-                  <option value="unit">Unit door</option>
-                  <option value="entrance">Building entrance</option>
-                  <option value="both">Both</option>
-                  <option value="house">Door of a house</option>
-                  <option value="unsure">Not sure</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="rq-space">Space</label>
-                <select id="rq-space" name="space" required>
-                  <option value="">Choose one</option>
-                  <option value="gym">Gym or studio</option>
-                  <option value="building">Condo or building</option>
-                  <option value="rental" selected>Short-term rental</option>
-                  <option value="home">Home</option>
-                  <option value="other">Something else</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="rq-lock">On the door today</label>
-                <select id="rq-lock" name="lock" required>
-                  <option value="">Choose one</option>
-                  <option value="mechanical">Regular key only</option>
-                  <option value="electric">Electric strike or magnetic lock</option>
-                  <option value="fob">Fob or card system</option>
-                  <option value="unsure">Not sure</option>
-                </select>
-              </div>
-              <div class="field field--wide">
-                <label for="rq-doors">Doors to connect</label>
-                <select id="rq-doors" name="doors" required>
-                  <option value="">Choose one</option>
-                  <option value="1">1</option>
-                  <option value="2-3">2 or 3</option>
-                  <option value="4-10">4 to 10</option>
-                  <option value="11+">More than 10</option>
-                  <option value="unsure">Not sure</option>
-                </select>
-              </div>
-            </div>
-            <div class="request-actions">
-              <button class="btn btn-primary" type="submit" disabled aria-describedby="request-button-note">Send request</button>
-              <p class="request-note" id="request-button-note">Sending isn’t connected yet, so this button is off. Nothing you type here is sent or saved.</p>
-            </div>
-          </form>
+          <div class="request-form dark-panel"><a class="btn btn-primary" data-cta="online-booking" href="https://hub.fixlify.app/book/my-business-e20746">Open SmartphoneKey’s live online booking</a></div>
         </div>
       </div>
     </section>

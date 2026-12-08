@@ -109,67 +109,7 @@
             </ol>
             
           </div>
-          <form class="request-form dark-panel" id="request-form" novalidate aria-labelledby="request-title" aria-describedby="request-note">
-            <p class="request-context" id="request-context" hidden></p>
-            <div class="request-fields">
-              <div class="field">
-                <label for="rq-name">Name</label>
-                <input id="rq-name" name="name" type="text" autocomplete="name" required aria-describedby="rq-name-error">
-                <p class="field-error" id="rq-name-error" hidden>Please add your name.</p>
-              </div>
-              <div class="field">
-                <label for="rq-contact">Phone or email</label>
-                <input id="rq-contact" name="contact" type="text" required aria-describedby="rq-contact-hint rq-contact-error">
-                <p class="field-hint" id="rq-contact-hint">One way to reach you is enough.</p>
-                <p class="field-error" id="rq-contact-error" hidden>Please add a phone number or an email address.</p>
-              </div>
-              <div class="field field--wide">
-                <label for="rq-space">Type of space</label>
-                <select id="rq-space" name="space" required aria-describedby="rq-space-error"><option value="">Choose one</option><option value="gym">Gym or studio</option><option value="building" selected>Condo or building</option><option value="office">Office or coworking</option><option value="suites">Salon suites or rental rooms</option><option value="rental">Short-term rental or Airbnb</option><option value="home">Home</option><option value="other">Something else</option></select>
-                <p class="field-error" id="rq-space-error" hidden>Please choose the type of space.</p>
-              </div>
-            </div>
-            <details class="field-more">
-              <summary>Add door details <span>(optional)</span></summary>
-              <div class="request-fields">
-                <div class="field">
-                  <label for="rq-area">City or postal code</label>
-                  <input id="rq-area" name="area" type="text" autocomplete="postal-code" aria-describedby="rq-area-hint">
-                  <p class="field-hint" id="rq-area-hint">Toronto and the GTA, for example Leslieville or M4M.</p>
-                </div>
-                <div class="field">
-                  <label for="rq-lock">On the door today</label>
-                  <select id="rq-lock" name="lock"><option value="">Choose one</option><option value="mechanical">Regular key only</option><option value="electric">Electric strike or magnetic lock</option><option value="fob">Fob, card or buzzer system</option><option value="unsure">Not sure</option></select>
-                </div>
-                <div class="field">
-                  <label for="rq-doors">Doors to connect</label>
-                  <select id="rq-doors" name="doors"><option value="">Choose one</option><option value="1">1</option><option value="2-3">2 or 3</option><option value="4-10">4 to 10</option><option value="11+">More than 10</option><option value="unsure">Not sure</option></select>
-                </div>
-                <div class="field">
-                  <label for="rq-people">People who need keys</label>
-                  <select id="rq-people" name="people"><option value="">Choose one</option><option value="under-50">Under 50</option><option value="50-200">50 to 200</option><option value="200-500">200 to 500</option><option value="500+">More than 500</option><option value="unsure">Not sure</option></select>
-                </div>
-              </div>
-            </details>
-            <div class="request-actions">
-              <button class="btn btn-primary btn-block" type="submit">Request a door check <span class="btn-arrow" aria-hidden="true">→</span></button>
-              <p class="request-note" id="request-note">Preview site: this form doesn’t send or save anything yet.</p>
-            </div>
-            <div class="request-done" id="request-done" tabindex="-1" hidden>
-              <p class="request-done-kicker">Preview · nothing was sent</p>
-              <h3 class="request-done-title" id="request-done-title">Thanks. Here’s what happens next.</h3>
-              <ol class="points" role="list">
-                <li>When this site is live, the local team replies to <strong id="request-done-contact">you</strong> to arrange the door check.</li>
-                <li>The visit checks the lock, power, cable route and Wi-Fi or LTE.</li>
-                <li>You get the cost, including any ongoing costs, before any work starts.</li>
-              </ol>
-              <p class="request-done-note">This is a preview: nothing you typed was sent or saved, and it’s cleared when you leave the page.</p>
-              <div class="request-done-actions">
-                <a class="text-link" id="request-done-page" href="/sites/dark-photos/how-it-works">How installation works <span aria-hidden="true">→</span></a>
-                <button class="text-link" type="button" id="request-edit">Change my answers</button>
-              </div>
-            </div>
-          </form>
+          <div class="request-form dark-panel"><a class="btn btn-primary" data-cta="online-booking" href="https://hub.fixlify.app/book/my-business-e20746">Open SmartphoneKey’s live online booking</a><p><a href="/sites/dark-photos/how-it-works">How installation works →</a></p></div>
         </div>
       </div>
     </section>
